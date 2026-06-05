@@ -113,12 +113,6 @@ function Home() {
               </div>
             </div>
           ))}
-              <div>
-                <div className="text-sm font-semibold">{t as string}</div>
-                <div className="text-xs text-muted-foreground">{s as string}</div>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 

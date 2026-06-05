@@ -54,7 +54,7 @@ function ProductsPage() {
   });
 
   const setSearch = (patch: Partial<Search>) =>
-    navigate({ search: (prev) => ({ ...prev, ...patch }) as never });
+    navigate({ search: (prev: Search) => ({ ...prev, ...patch }) });
 
   const title = useMemo(() => {
     if (search.q) return `Results for "${search.q}"`;
