@@ -105,9 +105,14 @@ function Home() {
           ].map(([Icon, t, s]) => (
             <div key={t as string} className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                {/* @ts-expect-error icon */}
                 <Icon className="h-5 w-5" />
               </span>
+              <div>
+                <div className="text-sm font-semibold">{t as string}</div>
+                <div className="text-xs text-muted-foreground">{s as string}</div>
+              </div>
+            </div>
+          ))}
               <div>
                 <div className="text-sm font-semibold">{t as string}</div>
                 <div className="text-xs text-muted-foreground">{s as string}</div>
