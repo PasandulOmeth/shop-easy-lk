@@ -5,7 +5,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
-import { Loader2, Store } from "lucide-react";
+import { Loader2, Store, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 
 type Search = { redirect?: string };
