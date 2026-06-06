@@ -25,6 +25,7 @@ function AuthPage() {
   const { redirect } = Route.useSearch();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({ full_name: "", email: "", password: "" });
 
   useEffect(() => {
