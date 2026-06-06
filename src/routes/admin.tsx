@@ -45,7 +45,12 @@ function AdminPage() {
   const [claiming, setClaiming] = useState(false);
 
   useEffect(() => {
-    if (!loading && !user) navigate({ to: "/auth" });
+    if (loading) return;
+    // No session OR signed in but not admin → push to dedicated admin login
+    if (!user) {
+      navigate({ to: "/admin/login" });
+      return;
+    }
   }, [loading, user, navigate]);
 
   const claimAdmin = async () => {
@@ -65,7 +70,12 @@ function AdminPage() {
     }
   };
 
-  if (loading) {
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    navigate({ to: "/admin/login" });
+  };
+
+  if (loading || !user) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <Loader2 className="h-6 w-6 animate-spin" />
@@ -81,18 +91,27 @@ function AdminPage() {
           <ShieldCheck className="mx-auto h-12 w-12 text-primary" />
           <h1 className="mt-4 text-2xl font-bold">Admin access required</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            You are signed in as {user?.email}. If no admin exists yet, claim it now.
-            Otherwise ask an existing admin to grant you the role.
+            You are signed in as <span className="font-medium text-foreground">{user.email}</span>,
+            but this account does not have admin privileges.
           </p>
-          <button
-            onClick={claimAdmin}
-            disabled={claiming}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
-          >
-            {claiming && <Loader2 className="h-4 w-4 animate-spin" />}
-            Claim admin role
-          </button>
-          <div className="mt-4">
+          <p className="mt-2 text-sm text-muted-foreground">
+            If no admin exists yet, you can claim it now. Otherwise sign in with an admin account.
+          </p>
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <button
+              onClick={claimAdmin}
+              disabled={claiming}
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+            >
+              {claiming && <Loader2 className="h-4 w-4 animate-spin" />}
+              Claim admin role
+            </button>
+            <button
+              onClick={signOut}
+              className="text-sm text-muted-foreground hover:text-foreground"
+            >
+              Sign out and use a different account
+            </button>
             <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">
               ← Back to store
             </Link>
