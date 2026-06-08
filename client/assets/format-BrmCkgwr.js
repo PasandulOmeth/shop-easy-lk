@@ -1,0 +1,1 @@
+function i(t){const r=typeof t=="string"?parseFloat(t):t;return Number.isNaN(r)?"Rs. 0":"Rs. "+r.toLocaleString("en-LK",{minimumFractionDigits:0,maximumFractionDigits:2})}function o(t,r){const n=typeof t=="string"?parseFloat(t):t;if(r==null)return n;const e=typeof r=="string"?parseFloat(r):r;return e>0&&e<n?e:n}export{o as e,i as f};
