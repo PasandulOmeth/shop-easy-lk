@@ -1,13 +1,15 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Search, ShoppingCart, User, Menu, X, Store } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, X, Store, ShieldCheck } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { useAuth } from "@/hooks/use-auth";
+import { useAdmin } from "@/hooks/use-admin";
 import { cartCount } from "@/lib/cart";
 
 export function Navbar() {
   const items = useCart();
   const { user } = useAuth();
+  const { isAdmin } = useAdmin();
   const navigate = useNavigate();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -50,6 +52,12 @@ export function Navbar() {
         </form>
 
         <div className="ml-auto flex items-center gap-1.5">
+          {isAdmin && (
+            <Link to="/admin" className="hidden h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-primary hover:bg-surface sm:flex">
+              <ShieldCheck className="h-4 w-4" />
+              <span className="hidden lg:inline">Admin</span>
+            </Link>
+          )}
           <Link
             to={user ? "/profile" : "/auth"}
             className="hidden h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-foreground hover:bg-surface sm:flex"
